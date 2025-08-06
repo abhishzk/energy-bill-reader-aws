@@ -1,0 +1,26 @@
+#!/usr/bin/env node
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+require("source-map-support/register");
+const cdk = require("aws-cdk-lib");
+const energy_bill_reader_stack_1 = require("../lib/energy-bill-reader-stack");
+const dotenv = require("dotenv");
+// Load environment variables
+dotenv.config();
+const app = new cdk.App();
+const env = {
+    account: process.env.CDK_DEFAULT_ACCOUNT,
+    region: process.env.AWS_REGION || 'eu-west-1',
+};
+const stage = process.env.STAGE || 'dev';
+new energy_bill_reader_stack_1.EnergyBillReaderStack(app, `EnergyBillReaderStack-${stage}`, {
+    env,
+    stage,
+    description: `Energy Bill Reader Stack for ${stage} environment`,
+    tags: {
+        Project: 'EnergyBillReader',
+        Environment: stage,
+        ManagedBy: 'CDK',
+    },
+});
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiZW5lcmd5LWJpbGwtcmVhZGVyLmpzIiwic291cmNlUm9vdCI6IiIsInNvdXJjZXMiOlsiZW5lcmd5LWJpbGwtcmVhZGVyLnRzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiI7OztBQUNBLHVDQUFxQztBQUNyQyxtQ0FBbUM7QUFDbkMsOEVBQXdFO0FBQ3hFLGlDQUFpQztBQUVqQyw2QkFBNkI7QUFDN0IsTUFBTSxDQUFDLE1BQU0sRUFBRSxDQUFDO0FBRWhCLE1BQU0sR0FBRyxHQUFHLElBQUksR0FBRyxDQUFDLEdBQUcsRUFBRSxDQUFDO0FBRTFCLE1BQU0sR0FBRyxHQUFHO0lBQ1YsT0FBTyxFQUFFLE9BQU8sQ0FBQyxHQUFHLENBQUMsbUJBQW1CO0lBQ3hDLE1BQU0sRUFBRSxPQUFPLENBQUMsR0FBRyxDQUFDLFVBQVUsSUFBSSxXQUFXO0NBQzlDLENBQUM7QUFFRixNQUFNLEtBQUssR0FBRyxPQUFPLENBQUMsR0FBRyxDQUFDLEtBQUssSUFBSSxLQUFLLENBQUM7QUFFekMsSUFBSSxnREFBcUIsQ0FBQyxHQUFHLEVBQUUseUJBQXlCLEtBQUssRUFBRSxFQUFFO0lBQy9ELEdBQUc7SUFDSCxLQUFLO0lBQ0wsV0FBVyxFQUFFLGdDQUFnQyxLQUFLLGNBQWM7SUFDaEUsSUFBSSxFQUFFO1FBQ0osT0FBTyxFQUFFLGtCQUFrQjtRQUMzQixXQUFXLEVBQUUsS0FBSztRQUNsQixTQUFTLEVBQUUsS0FBSztLQUNqQjtDQUNGLENBQUMsQ0FBQyIsInNvdXJjZXNDb250ZW50IjpbIiMhL3Vzci9iaW4vZW52IG5vZGVcclxuaW1wb3J0ICdzb3VyY2UtbWFwLXN1cHBvcnQvcmVnaXN0ZXInO1xyXG5pbXBvcnQgKiBhcyBjZGsgZnJvbSAnYXdzLWNkay1saWInO1xyXG5pbXBvcnQgeyBFbmVyZ3lCaWxsUmVhZGVyU3RhY2sgfSBmcm9tICcuLi9saWIvZW5lcmd5LWJpbGwtcmVhZGVyLXN0YWNrJztcclxuaW1wb3J0ICogYXMgZG90ZW52IGZyb20gJ2RvdGVudic7XHJcblxyXG4vLyBMb2FkIGVudmlyb25tZW50IHZhcmlhYmxlc1xyXG5kb3RlbnYuY29uZmlnKCk7XHJcblxyXG5jb25zdCBhcHAgPSBuZXcgY2RrLkFwcCgpO1xyXG5cclxuY29uc3QgZW52ID0ge1xyXG4gIGFjY291bnQ6IHByb2Nlc3MuZW52LkNES19ERUZBVUxUX0FDQ09VTlQsXHJcbiAgcmVnaW9uOiBwcm9jZXNzLmVudi5BV1NfUkVHSU9OIHx8ICdldS13ZXN0LTEnLFxyXG59O1xyXG5cclxuY29uc3Qgc3RhZ2UgPSBwcm9jZXNzLmVudi5TVEFHRSB8fCAnZGV2JztcclxuXHJcbm5ldyBFbmVyZ3lCaWxsUmVhZGVyU3RhY2soYXBwLCBgRW5lcmd5QmlsbFJlYWRlclN0YWNrLSR7c3RhZ2V9YCwge1xyXG4gIGVudixcclxuICBzdGFnZSxcclxuICBkZXNjcmlwdGlvbjogYEVuZXJneSBCaWxsIFJlYWRlciBTdGFjayBmb3IgJHtzdGFnZX0gZW52aXJvbm1lbnRgLFxyXG4gIHRhZ3M6IHtcclxuICAgIFByb2plY3Q6ICdFbmVyZ3lCaWxsUmVhZGVyJyxcclxuICAgIEVudmlyb25tZW50OiBzdGFnZSxcclxuICAgIE1hbmFnZWRCeTogJ0NESycsXHJcbiAgfSxcclxufSk7Il19
